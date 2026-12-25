@@ -8,7 +8,7 @@
   <title>Нижний Новгород — путеводитель</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,10 +17,12 @@
       <span class="brand-mark">✦</span><span>НИЖНИЙ<br>НОВГОРОД</span>
     </a>
     <nav aria-label="Основная навигация">
-      <a href="#about">О городе</a><a href="#places">Главное</a><a href="#route">Маршрут</a>
+      <a href="#about">О городе</a>
+      <a href="#places">Главное</a>
+      <a href="#route">Маршрут</a>
     </nav>
     <span class="anniversary">Более 800 лет истории</span>
-    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
   </header>
 
   <main id="top">
@@ -44,12 +46,17 @@
       <div class="about-gallery">
         <figure class="feature-photo">
           <img src="assets/sunset-embankment.jpg" alt="Вечерний Нижний Новгород на набережной">
-          <figcaption>01 — Нижневолжская набережная</figcaption>
         </figure>
         <div class="mini-photos">
-          <figure><img src="assets/kremlin-thumb.jpg" alt="Нижегородский кремль"><figcaption>Кремль</figcaption></figure>
-          <figure><img src="assets/cable-car-thumb.jpg" alt="Канатная дорога"><figcaption>Канатка</figcaption></figure>
-          <figure><img src="assets/strelka-thumb.jpg" alt="Стрелка"><figcaption>Стрелка</figcaption></figure>
+          <button class="mini-card" type="button" data-category="history" aria-label="Открыть раздел Кремль">
+            <img src="assets/kremlin-thumb.jpg" alt="Нижегородский кремль">
+          </button>
+          <button class="mini-card" type="button" data-category="transport" aria-label="Открыть раздел Канатная дорога">
+            <img src="assets/cable-car-thumb.jpg" alt="Канатная дорога">
+          </button>
+          <button class="mini-card" type="button" data-category="river" aria-label="Открыть раздел Стрелка">
+            <img src="assets/strelka-thumb.jpg" alt="Стрелка">
+          </button>
         </div>
       </div>
     </section>
@@ -61,10 +68,10 @@
       </div>
       <div class="places-layout">
         <div class="category-list" role="tablist" aria-label="Категории достопримечательностей">
-          <button class="category active" data-category="history" role="tab" aria-selected="true">♙ <span>Кремль и история</span><b>›</b></button>
-          <button class="category" data-category="river" role="tab" aria-selected="false">♧ <span>Набережные и закаты</span><b>›</b></button>
-          <button class="category" data-category="culture" role="tab" aria-selected="false">♜ <span>Музеи и искусство</span><b>›</b></button>
-          <button class="category" data-category="transport" role="tab" aria-selected="false">⌑ <span>Канатка и транспорт</span><b>›</b></button>
+          <button class="category active" type="button" data-category="history" role="tab" aria-selected="true">♙ <span>Кремль и история</span><b>›</b></button>
+          <button class="category" type="button" data-category="river" role="tab" aria-selected="false">♧ <span>Набережные и закаты</span><b>›</b></button>
+          <button class="category" type="button" data-category="culture" role="tab" aria-selected="false">♜ <span>Музеи и искусство</span><b>›</b></button>
+          <button class="category" type="button" data-category="transport" role="tab" aria-selected="false">⌑ <span>Канатка и транспорт</span><b>›</b></button>
         </div>
         <div class="place-content">
           <article class="spotlight">
@@ -73,15 +80,23 @@
               <h3 id="spot-title">Нижегородский кремль</h3>
               <p class="spot-sub" id="spot-sub">Сердце города с 1221 года</p>
               <p id="spot-description">Пройдите вдоль крепостных стен, загляните к старинным башням и посмотрите на Волгу с высокого берега.</p>
-              <button class="dark-button add-route">＋ &nbsp; Добавить в маршрут</button>
+              <button class="dark-button add-route" type="button">＋ &nbsp; Добавить в маршрут</button>
             </div>
             <img id="spot-image" src="assets/kremlin.jpg" alt="Нижегородский кремль">
           </article>
           <div class="place-cards">
-            <a class="place-card" href="#route"><img src="assets/chkalov-stairs.jpg" alt="Чкаловская лестница"><span>Чкаловская лестница <b>↗</b></span></a>
-            <a class="place-card" href="#route"><img src="assets/strelka.jpg" alt="Стрелка"><span>Стрелка <b>↗</b></span></a>
-            <a class="place-card" href="#route"><img src="assets/cable-car.jpg" alt="Канатная дорога"><span>Канатная дорога <b>↗</b></span></a>
-            <a class="place-card" href="#route"><img src="assets/pokrovskaya.jpg" alt="Большая Покровская"><span>Большая Покровская <b>↗</b></span></a>
+            <button class="place-card" type="button" data-place-title="Чкаловская лестница" data-category="river">
+              <img src="assets/chkalov-stairs.jpg" alt="Чкаловская лестница">
+            </button>
+            <button class="place-card" type="button" data-place-title="Стрелка" data-category="river">
+              <img src="assets/strelka.jpg" alt="Стрелка">
+            </button>
+            <button class="place-card" type="button" data-place-title="Канатная дорога" data-category="transport">
+              <img src="assets/cable-car.jpg" alt="Канатная дорога">
+            </button>
+            <button class="place-card" type="button" data-place-title="Большая Покровская" data-category="culture">
+              <img src="assets/pokrovskaya.jpg" alt="Большая Покровская">
+            </button>
           </div>
         </div>
       </div>
@@ -93,10 +108,15 @@
         <p>Собери места, которые хочешь увидеть, и сохрани свой список.</p>
       </div>
       <div class="route-panel">
-        <div><span class="route-number" id="route-count">0</span><span class="route-label">мест добавлено</span></div>
-        <p id="route-empty">Пока здесь пусто. Нажми «Добавить в маршрут» у понравившегося места.</p>
-        <ul id="route-list"></ul>
-        <button class="clear-route" id="clear-route" hidden>Очистить маршрут</button>
+        <div class="route-summary">
+          <span class="route-number" id="route-count">0</span>
+          <span class="route-label">мест добавлено</span>
+        </div>
+        <div class="route-body">
+          <p id="route-empty">Пока здесь пусто. Нажми «Добавить в маршрут» у понравившегося места.</p>
+          <ul id="route-list"></ul>
+          <button class="clear-route" id="clear-route" type="button" hidden>Очистить маршрут</button>
+        </div>
       </div>
     </section>
   </main>
