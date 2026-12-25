@@ -95,6 +95,18 @@ document.querySelectorAll(".mini-card").forEach(card => {
   card.addEventListener("click", () => activateCategory(card.dataset.category, true));
 });
 
+const featureEmbankment = document.querySelector(".feature-btn");
+if (featureEmbankment) {
+  const openEmbankment = () => activateCategory("river", true);
+  featureEmbankment.addEventListener("click", openEmbankment);
+  featureEmbankment.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openEmbankment();
+    }
+  });
+}
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
