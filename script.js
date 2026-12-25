@@ -20,7 +20,7 @@ const data = {
     title: "Большая Покровская",
     sub: "Главная прогулочная улица",
     description: "Исторические здания, уличные музыканты, уютные кафе и городская атмосфера — всё это ждёт на Большой Покровской.",
-    image: "assets/pokrovskaya.jpg",
+    image: "assets/pokrovskaya.jpeg",
     alt: "Улица Большая Покровская"
   },
   transport: {
@@ -92,8 +92,27 @@ tabs.forEach(tab => {
 });
 
 document.querySelectorAll(".mini-card").forEach(card => {
-  card.addEventListener("click", () => activateCategory(card.dataset.category, true));
+  const open = () => activateCategory(card.dataset.category, true);
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      open();
+    }
+  });
 });
+
+const featureEmbankment = document.querySelector(".feature-btn");
+if (featureEmbankment) {
+  const openEmbankment = () => activateCategory("river", true);
+  featureEmbankment.addEventListener("click", openEmbankment);
+  featureEmbankment.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openEmbankment();
+    }
+  });
+}
 
 function showToast(message) {
   toast.textContent = message;
@@ -117,11 +136,30 @@ document.querySelector(".add-route").addEventListener("click", () => {
   addPlaceToRoute(title.textContent.trim());
 });
 
+document.querySelector(".spotlight-route-btn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  addPlaceToRoute(title.textContent.trim());
+});
+
+document.querySelectorAll(".photo-route-btn[data-route-place]").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    addPlaceToRoute(btn.dataset.routePlace);
+  });
+});
+
 document.querySelectorAll(".place-card").forEach(card => {
-  card.addEventListener("click", () => {
+  const selectPlace = () => {
     const name = card.dataset.placeTitle;
     if (name) addPlaceToRoute(name);
     document.querySelector("#route").scrollIntoView({ behavior: "smooth" });
+  };
+  card.addEventListener("click", selectPlace);
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      selectPlace();
+    }
   });
 });
 
