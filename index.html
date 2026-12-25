@@ -44,19 +44,33 @@
         <a class="outline-button small" href="#places">Узнать больше <span>→</span></a>
       </div>
       <div class="about-gallery">
-        <figure class="feature-photo">
+        <figure class="feature-photo feature-btn" data-category="river" role="button" tabindex="0" aria-label="Открыть Нижневолжскую набережную">
           <img src="assets/sunset-embankment.jpg" alt="Вечерний Нижний Новгород на набережной">
+          <figcaption>Нижневолжская набережная</figcaption>
+          <button class="photo-route-btn" type="button" data-route-place="Нижневолжская набережная">＋ В маршрут</button>
         </figure>
         <div class="mini-photos">
-          <button class="mini-card" type="button" data-category="history" aria-label="Открыть раздел Кремль">
+          <div class="mini-card" data-category="history" role="button" tabindex="0" aria-label="Открыть раздел Кремль">
             <img src="assets/kremlin-thumb.jpg" alt="Нижегородский кремль">
-          </button>
-          <button class="mini-card" type="button" data-category="transport" aria-label="Открыть раздел Канатная дорога">
+            <div class="mini-footer">
+              <span>Кремль</span>
+              <button class="photo-route-btn compact" type="button" data-route-place="Нижегородский кремль">＋</button>
+            </div>
+          </div>
+          <div class="mini-card" data-category="transport" role="button" tabindex="0" aria-label="Открыть раздел Канатная дорога">
             <img src="assets/cable-car-thumb.jpg" alt="Канатная дорога">
-          </button>
-          <button class="mini-card" type="button" data-category="river" aria-label="Открыть раздел Стрелка">
+            <div class="mini-footer">
+              <span>Канатка</span>
+              <button class="photo-route-btn compact" type="button" data-route-place="Канатная дорога">＋</button>
+            </div>
+          </div>
+          <div class="mini-card" data-category="river" role="button" tabindex="0" aria-label="Открыть раздел Стрелка">
             <img src="assets/strelka-thumb.jpg" alt="Стрелка">
-          </button>
+            <div class="mini-footer">
+              <span>Стрелка</span>
+              <button class="photo-route-btn compact" type="button" data-route-place="Стрелка">＋</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -82,21 +96,32 @@
               <p id="spot-description">Пройдите вдоль крепостных стен, загляните к старинным башням и посмотрите на Волгу с высокого берега.</p>
               <button class="dark-button add-route" type="button">＋ &nbsp; Добавить в маршрут</button>
             </div>
-            <img id="spot-image" src="assets/kremlin.jpg" alt="Нижегородский кремль">
+            <div class="spotlight-media">
+              <img id="spot-image" src="assets/kremlin.jpg" alt="Нижегородский кремль">
+              <button class="photo-route-btn spotlight-route-btn" type="button" data-route-sync="spotlight">＋ В маршрут</button>
+            </div>
           </article>
           <div class="place-cards">
-            <button class="place-card" type="button" data-place-title="  Чкаловская лестница" data-category="river">
-              <img src="assets/chkalov-stairs.jpg" alt="  Чкаловская лестница">
-            </button>
-            <button class="place-card" type="button" data-place-title=" Стрелка" data-category="river">
-              <img src="assets/strelka.jpg" alt=" Стрелка">
-            </button>
-            <button class="place-card" type="button" data-place-title=" Канатная дорога" data-category="transport">
-              <img src="assets/cable-car.jpg" alt=" Канатная дорога">
-            </button>
-            <button class="place-card" type="button" data-place-title="  Большая Покровская" data-category="culture">
-              <img src="assets/pokrovskaya.jpg" alt="  Большая Покровская">
-            </button>
+            <div class="place-card" data-place-title="Чкаловская лестница" data-category="river" role="button" tabindex="0">
+              <img src="assets/chkalov-stairs.jpeg" alt="Чкаловская лестница">
+              <span class="place-title">Чкаловская лестница <b>↗</b></span>
+              <button class="photo-route-btn card-route-btn" type="button" data-route-place="Чкаловская лестница">＋ В маршрут</button>
+            </div>
+            <div class="place-card" data-place-title="Стрелка" data-category="river" role="button" tabindex="0">
+              <img src="assets/strelka.jpg" alt="Стрелка">
+              <span class="place-title">Стрелка <b>↗</b></span>
+              <button class="photo-route-btn card-route-btn" type="button" data-route-place="Стрелка">＋ В маршрут</button>
+            </div>
+            <div class="place-card" data-place-title="Канатная дорога" data-category="transport" role="button" tabindex="0">
+              <img src="assets/cable-car.jpg" alt="Канатная дорога">
+              <span class="place-title">Канатная дорога <b>↗</b></span>
+              <button class="photo-route-btn card-route-btn" type="button" data-route-place="Канатная дорога">＋ В маршрут</button>
+            </div>
+            <div class="place-card" data-place-title="Большая Покровская" data-category="culture" role="button" tabindex="0">
+              <img src="assets/pokrovskaya.jpeg" alt="Большая Покровская">
+              <span class="place-title">Большая Покровская <b>↗</b></span>
+              <button class="photo-route-btn card-route-btn" type="button" data-route-place="Большая Покровская">＋ В маршрут</button>
+            </div>
           </div>
         </div>
       </div>
