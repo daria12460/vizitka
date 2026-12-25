@@ -33,6 +33,7 @@ const data = {
   }
 };
 
+const STORAGE_KEY = "nn_route_v1";
 const tabs = document.querySelectorAll(".category");
 const title = document.querySelector("#spot-title");
 const pill = document.querySelector("#spot-pill");
@@ -40,24 +41,59 @@ const sub = document.querySelector("#spot-sub");
 const description = document.querySelector("#spot-description");
 const spotImage = document.querySelector("#spot-image");
 const toast = document.querySelector(".toast");
-let toastTimer;
-let route = [];
+const routeList = document.querySelector("#route-list");
+const routeEmpty = document.querySelector("#route-empty");
+const clearRouteBtn = document.querySelector("#clear-route");
 
-tabs.forEach(tab => tab.addEventListener("click", () => {
-  tabs.forEach(item => {
-    item.classList.remove("active");
-    item.setAttribute("aria-selected", "false");
+let toastTimer;
+let route = loadRoute();
+
+function loadRoute() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved.filter(item => typeof item === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveRoute() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(route));
+  } catch {
+    // Игнорируем ограничения приватного режима
+  }
+}
+
+function activateCategory(key, scroll = false) {
+  const item = data[key];
+  if (!item) return;
+
+  tabs.forEach(tab => {
+    const active = tab.dataset.category === key;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
   });
-  tab.classList.add("active");
-  tab.setAttribute("aria-selected", "true");
-  const item = data[tab.dataset.category];
+
   pill.textContent = item.pill;
   title.textContent = item.title;
   sub.textContent = item.sub;
   description.textContent = item.description;
   spotImage.src = item.image;
   spotImage.alt = item.alt;
-}));
+
+  if (scroll) {
+    document.querySelector("#places").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => activateCategory(tab.dataset.category));
+});
+
+document.querySelectorAll(".mini-card").forEach(card => {
+  card.addEventListener("click", () => activateCategory(card.dataset.category, true));
+});
 
 function showToast(message) {
   toast.textContent = message;
@@ -65,32 +101,77 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
 }
-document.querySelector(".add-route").addEventListener("click", () => {
-  const name = title.textContent;
+
+function addPlaceToRoute(name) {
   if (!route.includes(name)) {
     route.push(name);
+    saveRoute();
     renderRoute();
-    showToast("Место добавлено в твой маршрут");
-  } else showToast("Это место уже есть в маршруте");
-});
-function renderRoute() {
-  document.querySelector("#route-count").textContent = route.length;
-  document.querySelector("#route-empty").hidden = route.length > 0;
-  document.querySelector("#route-list").innerHTML = route.map(name => `<li>${name}</li>`).join("");
-  document.querySelector("#clear-route").hidden = route.length === 0;
+    showToast(`«${name}» добавлено в маршрут`);
+  } else {
+    showToast("Это место уже есть в маршруте");
+  }
 }
-document.querySelector("#clear-route").addEventListener("click", () => {
+
+document.querySelector(".add-route").addEventListener("click", () => {
+  addPlaceToRoute(title.textContent.trim());
+});
+
+document.querySelectorAll(".place-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const name = card.dataset.placeTitle;
+    if (name) addPlaceToRoute(name);
+    document.querySelector("#route").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+function renderRoute() {
+  document.querySelector("#route-count").textContent = String(route.length);
+  routeEmpty.hidden = route.length > 0;
+  clearRouteBtn.hidden = route.length === 0;
+  routeList.replaceChildren();
+
+  route.forEach((name, index) => {
+    const li = document.createElement("li");
+    const label = document.createElement("span");
+    label.textContent = name;
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "remove-item";
+    removeBtn.textContent = "Убрать";
+    removeBtn.addEventListener("click", () => {
+      route.splice(index, 1);
+      saveRoute();
+      renderRoute();
+      showToast("Место удалено из маршрута");
+    });
+
+    li.append(label, removeBtn);
+    routeList.appendChild(li);
+  });
+}
+
+clearRouteBtn.addEventListener("click", () => {
   route = [];
+  saveRoute();
   renderRoute();
   showToast("Маршрут очищен");
 });
+
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector("nav");
+
 menuButton.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(open));
 });
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-}));
+
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+
+renderRoute();
