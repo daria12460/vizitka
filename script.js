@@ -136,11 +136,6 @@ document.querySelector(".add-route").addEventListener("click", () => {
   addPlaceToRoute(title.textContent.trim());
 });
 
-document.querySelector(".spotlight-route-btn").addEventListener("click", (e) => {
-  e.stopPropagation();
-  addPlaceToRoute(title.textContent.trim());
-});
-
 document.querySelectorAll(".photo-route-btn[data-route-place]").forEach(btn => {
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
